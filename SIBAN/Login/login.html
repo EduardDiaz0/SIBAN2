@@ -1,0 +1,40 @@
+<form method="POST" action="login.php">
+    <div class="form-group">
+        <label><i class="fas fa-user"></i> Usuario</label>
+        <input type="text" name="username" placeholder="Ingrese su usuario" required>
+    </div>
+
+    <div class="form-group password-container">
+        <label><i class="fas fa-lock"></i> Contraseña</label>
+        <input type="password" name="password" id="password" placeholder="Ingrese su contraseña" required>
+        <button type="button" class="toggle-password" onclick="togglePassword()">
+            <i class="fas fa-eye" id="eye-icon"></i>
+        </button>
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-hospital"></i> Hospital/Sede</label>
+        <select name="hospital" required>
+            <option value="">Seleccione su sede...</option>
+            <option value="BS_TGZ">Tuxtla Gutiérrez</option>
+            <option value="BS_SCO">San Cristóbal</option>
+            <option value="BS_COM">Comitán</option>
+            <option value="BS_TAP">Tapachula</option>
+        </select>
+    </div>
+
+    <!-- 🔒 CAPTCHA -->
+    <div class="form-group">
+        <label><i class="fas fa-robot"></i> Verificación</label>
+        <img src="Captcha.php" alt="captcha" style="display:block;margin-bottom:10px;border:1px solid #ccc;">
+        <input type="text" name="captcha" placeholder="Escriba el texto de la imagen" required>
+        <small><a href="#" onclick="document.querySelector('img').src='captcha.php?'+Math.random();return false;">Recargar</a></small>
+    </div>
+
+    <div class="form-group checkbox-group">
+        <input type="checkbox" name="remember" id="remember">
+        <label for="remember">Recordar sesión</label>
+    </div>
+
+    <button type="submit">Iniciar Sesión</button>
+</form>

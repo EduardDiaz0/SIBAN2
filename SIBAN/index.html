@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Sangre - UNACH</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/emailjs-com/3.2.0/email.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    <span>Banco de Sangre UNACH</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#inventario">Inventario</a></li>
+                    <li><a href="#contacto" onclick="scrollToContact()">Contacto</a></li>
+                </ul>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu Sangre Puede Salvar Vidas</h1>
+            <p>Únete a nuestra misión de ayudar a quienes más lo necesitan. Cada donación cuenta.</p>
+            <div class="hero-buttons">
+                <a href="registro-donador.html" class="btn btn-primary">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    Donar Sangre
+                </a>
+                <a href="solicitud-sangre.html" class="btn btn-secondary">
+                    <i class="fas fa-plus-circle"></i>
+                    Solicitar Sangre
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <h3 id="total-donantes">1,250</h3>
+                <p>Donantes Registrados</p>
+            </div>
+            <div class="stat">
+                <h3 id="total-donaciones">3,480</h3>
+                <p>Donaciones Realizadas</p>
+            </div>
+            <div class="stat">
+                <h3 id="vidas-salvadas">8,920</h3>
+                <p>Vidas Salvadas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blood Type Compatibility -->
+    <section class="compatibility">
+        <div class="container">
+            <h2>Compatibilidad de Tipos Sanguíneos</h2>
+            <div class="blood-types">
+                <div class="blood-type" data-type="O-">
+                    <div class="type-label">O-</div>
+                    <div class="compatibility-info">Donante Universal</div>
+                </div>
+                <div class="blood-type" data-type="O+">
+                    <div class="type-label">O+</div>
+                    <div class="compatibility-info">Más Común</div>
+                </div>
+                <div class="blood-type" data-type="A-">
+                    <div class="type-label">A-</div>
+                    <div class="compatibility-info">Donante A-, AB-</div>
+                </div>
+                <div class="blood-type" data-type="A+">
+                    <div class="type-label">A+</div>
+                    <div class="compatibility-info">Donante A+, AB+</div>
+                </div>
+                <div class="blood-type" data-type="B-">
+                    <div class="type-label">B-</div>
+                    <div class="compatibility-info">Donante B-, AB-</div>
+                </div>
+                <div class="blood-type" data-type="B+">
+                    <div class="type-label">B+</div>
+                    <div class="compatibility-info">Donante B+, AB+</div>
+                </div>
+                <div class="blood-type" data-type="AB-">
+                    <div class="type-label">AB-</div>
+                    <div class="compatibility-info">Donante AB-</div>
+                </div>
+                <div class="blood-type" data-type="AB+">
+                    <div class="type-label">AB+</div>
+                    <div class="compatibility-info">Receptor Universal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Dashboard -->
+    <section id="inventario" class="inventory">
+        <div class="container">
+            <h2>Inventario Actual de Sangre</h2>
+            <div class="inventory-grid" id="inventory-grid">
+                <!-- Se llena dinámicamente con JavaScript -->
+            </div>
+            <div class="urgent-needs">
+                <h3>Necesidades Urgentes</h3>
+                <div id="urgent-requests">
+                    <div class="urgent-request">
+                        <h4>Solicitud Crítica</h4>
+                        <p><strong>Tipo:</strong> O- | <strong>Cantidad:</strong> 3 unidades</p>
+                        <p><strong>Hospital:</strong> Hospital Regional de Chiapas</p>
+                        <span class="urgent-level critica">Crítica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2>Información de Contacto</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Teléfono</h3>
+                    <p>+52 961 617 8000</p>
+                    <p>Ext. 1234</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>bancosangre@unach.mx</p>
+                    <p>emergencias@unach.mx</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Ubicación</h3>
+                    <p>Universidad Autónoma de Chiapas</p>
+                    <a href="https://maps.google.com/maps?q=Universidad+Autónoma+de+Chiapas+Tuxtla+Gutiérrez" 
+                       target="_blank" class="map-link">
+                       Ver en Google Maps
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Horarios</h3>
+                    <p>Lun - Vie: 7:00 AM - 6:00 PM</p>
+                    <p>Emergencias: 24/7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Banco de Sangre UNACH</h3>
+                    <p>Comprometidos con salvar vidas a través de donaciones de sangre seguras y efectivas.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="registro-donador.html">Registrarse como Donador</a></li>
+                        <li><a href="solicitud-sangre.html">Solicitar Sangre</a></li>
+                        <li><a href="#inventario">Ver Inventario</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Universidad Autónoma de Chiapas</h4>
+                    <p><i class="fas fa-phone"></i> +52 961 617 8000</p>
+                    <p><i class="fas fa-envelope"></i> bancosangre@unach.mx</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Tuxtla Gutiérrez, Chiapas</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Banco de Sangre UNACH. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

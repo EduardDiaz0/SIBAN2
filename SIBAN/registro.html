@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro - Banco de Sangre UNACH</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 350px;
+}
+h1 {
+    text-align: center;
+    color: #d32f2f;
+    margin-bottom: 0.5rem;
+}
+p {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #555;
+}
+.form-group {margin-bottom: 15px;}
+label {display: block; margin-bottom: 5px; font-weight: bold;}
+input, select {width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;}
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+button.submit-btn {background: #d32f2f; color: white;}
+button.submit-btn:hover {background: #b71c1c;}
+button.redirect-btn {background: #b71c1c; color: white; margin-top: 10px;}
+button.redirect-btn:hover {background: #7f0000;}
+.password-container {position: relative;}
+.toggle-password {position: absolute; right: 10px; top: 35px; background: none; border: none; cursor: pointer; color: #555;}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1><i class="fas fa-user-plus"></i> Registro</h1>
+    <p>Crea tu cuenta en el sistema</p>
+
+    <form method="POST" action="registro.php">
+        <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" name="nombre_completo" required>
+        </div>
+
+        <div class="form-group">
+            <label>Usuario</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="form-group password-container">
+            <label>Contraseña</label>
+            <input type="password" name="password" id="password" required>
+            <button type="button" class="toggle-password" onclick="togglePassword()">
+                <i class="fas fa-eye" id="eye-icon"></i>
+            </button>
+        </div>
+
+        <div class="form-group">
+            <label>Rol</label>
+            <select name="rol" required>
+                <option value="">Seleccione rol...</option>
+                <option value="Admin">Admin</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Receptor">Receptor</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Hospital/Sede</label>
+            <select name="hospital" required>
+                <option value="">Seleccione sede...</option>
+                <option value="BS_TGZ">Tuxtla Gutiérrez</option>
+                <option value="BS_SCO">San Cristóbal</option>
+                <option value="BS_COM">Comitán</option>
+                <option value="BS_TAP">Tapachula</option>
+            </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Registrarse</button>
+    </form>
+
+    <!-- Botón para ir al login -->
+    <button onclick="window.location.href='login.html';" class="redirect-btn">
+        ¿Ya tienes una cuenta? Iniciar Sesión
+    </button>
+</div>
+
+<script>
+function togglePassword() {
+    const pwd = document.getElementById('password');
+    const icon = document.getElementById('eye-icon');
+    if (pwd.type === 'password') {
+        pwd.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        pwd.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Sangre - Banco de Sangre UNACH</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/emailjs-com/3.2.0/email.min.js"></script>
+</head>
+<body>
+    <div class="form-page">
+        <div class="form-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </a>
+            <h1><i class="fas fa-plus-circle"></i> Solicitud de Sangre</h1>
+            <p>Complete el formulario para solicitar sangre para su institución médica</p>
+        </div>
+
+        <div class="form-container">
+            <!-- Solo un formulario principal -->
+            <form id="solicitud-form" class="donation-form" method="POST" action="solicitud.php">
+                
+                <!-- Información del Hospital/Clínica -->
+                <div class="form-section">
+                    <h3><i class="fas fa-hospital"></i> Información del Hospital/Clínica</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre-hospital">Nombre del Hospital/Clínica *</label>
+                            <input type="text" id="nombre-hospital" name="nombreHospital" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo-institucion">Tipo de Institución *</label>
+                            <select id="tipo-institucion" name="tipoInstitucion" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Hospital Público">Hospital Público</option>
+                                <option value="Hospital Privado">Hospital Privado</option>
+                                <option value="Clínica">Clínica</option>
+                                <option value="Cruz Roja">Cruz Roja</option>
+                                <option value="IMSS">IMSS</option>
+                                <option value="ISSSTE">ISSSTE</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="direccion-hospital">Dirección del Hospital *</label>
+                        <textarea id="direccion-hospital" name="direccionHospital" rows="2" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono-hospital">Teléfono Principal *</label>
+                            <input type="tel" id="telefono-hospital" name="telefonoHospital" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email-hospital">Email Institucional *</label>
+                            <input type="email" id="email-hospital" name="emailHospital" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Médico Responsable -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user-md"></i> Médico Responsable</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre-medico">Nombre Completo del Médico *</label>
+                            <input type="text" id="nombre-medico" name="nombreMedico" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cedula-medico">Cédula Profesional *</label>
+                            <input type="text" id="cedula-medico" name="cedulaMedico" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="especialidad">Especialidad *</label>
+                            <input type="text" id="especialidad" name="especialidad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono-medico">Teléfono Directo del Médico *</label>
+                            <input type="tel" id="telefono-medico" name="telefonoMedico" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información del Paciente -->
+                <div class="form-section">
+                    <h3><i class="fas fa-bed"></i> Información del Paciente</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre-paciente">Nombre del Paciente *</label>
+                            <input type="text" id="nombre-paciente" name="nombrePaciente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edad-paciente">Edad *</label>
+                            <input type="number" id="edad-paciente" name="edadPaciente" min="0" max="120" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sexo-paciente">Sexo *</label>
+                            <select id="sexo-paciente" name="sexoPaciente" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="peso-paciente">Peso (kg)</label>
+                            <input type="number" id="peso-paciente" name="pesoPaciente" min="1" max="300">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="diagnostico">Diagnóstico/Motivo de la Solicitud *</label>
+                        <textarea id="diagnostico" name="diagnostico" rows="3" required 
+                                  placeholder="Describa el diagnóstico y la razón médica para la solicitud"></textarea>
+                    </div>
+                </div>
+
+                <!-- Detalles de la Solicitud de Sangre -->
+                <div class="form-section">
+                    <h3><i class="fas fa-tint"></i> Detalles de la Solicitud de Sangre</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipo-sangre-solicitado">Tipo de Sangre Requerido *</label>
+                            <select id="tipo-sangre-solicitado" name="tipoSangreSolicitado" required>
+                                <option value="">Seleccione...</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo-componente">Tipo de Componente *</label>
+                            <select id="tipo-componente" name="tipoComponente" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Sangre Total">Sangre Total</option>
+                                <option value="Glóbulos Rojos">Glóbulos Rojos</option>
+                                <option value="Plasma">Plasma</option>
+                                <option value="Plaquetas">Plaquetas</option>
+                                <option value="Crioprecipitado">Crioprecipitado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="unidades-solicitadas">Número de Unidades Solicitadas *</label>
+                            <input type="number" id="unidades-solicitadas" name="unidadesSolicitadas" min="1" max="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="urgencia">Nivel de Urgencia *</label>
+                            <select id="urgencia" name="urgencia" required>
+                                <option value="">Seleccione...</option>
+                                <option value="Crítica">Crítica (0-2 horas)</option>
+                                <option value="Alta">Alta (2-6 horas)</option>
+                                <option value="Media">Media (6-24 horas)</option>
+                                <option value="Programada">Programada (+24 horas)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha-necesidad">Fecha Límite Requerida *</label>
+                            <input type="datetime-local" id="fecha-necesidad" name="fechaNecesidad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ubicacion-paciente">Ubicación del Paciente *</label>
+                            <input type="text" id="ubicacion-paciente" name="ubicacionPaciente" required 
+                                   placeholder="Piso, sala, cama">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información Adicional -->
+                <div class="form-section">
+                    <h3><i class="fas fa-file-medical-alt"></i> Información Adicional</h3>
+                    <div class="form-group">
+                        <label for="antecedentes">Antecedentes Relevantes</label>
+                        <textarea id="antecedentes" name="antecedentes" rows="3" 
+                                  placeholder="Transfusiones previas, reacciones adversas, alergias..."></textarea>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="estudios-compatibilidad" name="estudiosCompatibilidad">
+                        <label for="estudios-compatibilidad">Requiere estudios de compatibilidad especiales</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="transfusion-previa" name="transfusionPrevia">
+                        <label for="transfusion-previa">El paciente ha recibido transfusiones anteriormente</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="observaciones-adicionales">Observaciones Adicionales</label>
+                        <textarea id="observaciones-adicionales" name="observacionesAdicionales" rows="3" 
+                                  placeholder="Información adicional relevante para la solicitud..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Declaraciones y responsabilidad -->
+                <div class="form-section">
+                    <div class="checkbox-group required">
+                        <input type="checkbox" id="responsabilidad" name="responsabilidad" required>
+                        <label for="responsabilidad">
+                            <strong>Declaro bajo protesta de decir verdad que la información proporcionada 
+                            es verídica y me hago responsable del uso adecuado de los componentes sanguíneos solicitados *</strong>
+                        </label>
+                    </div>
+                    <div class="checkbox-group required">
+                        <input type="checkbox" id="urgencia-confirmacion" name="urgenciaConfirmacion" required>
+                        <label for="urgencia-confirmacion">
+                            <strong>Confirmo que el nivel de urgencia seleccionado corresponde 
+                            al estado real del paciente *</strong>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Enviar Solicitud
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="generarPDFSolicitud()">
+                        <i class="fas fa-file-pdf"></i> Generar PDF
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="limpiarFormulario()">
+                        <i class="fas fa-eraser"></i> Limpiar Formulario
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="js/solicitud.js"></script>
+</body>
+</html>
